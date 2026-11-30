@@ -82,6 +82,16 @@ class ProcessScheduler(Scheduler):
         )
         cost = simplify_index(cost)
 
+        # An INFLEXIBLE process ignores prices, but BREAKABLE and SHIFTABLE
+        # rank candidate blocks by cost, and there is nothing to rank without
+        # prices: SHIFTABLE dies inside pandas with "argmin of an empty
+        # sequence", BREAKABLE returns an all-zero schedule and reports success.
+        if cost.empty and process_type is not ProcessType.INFLEXIBLE:
+            raise ValueError(
+                f"No prices available on sensor {consumption_price.id} between "
+                f"{start} and {end}, so no process schedule can be computed."
+            )
+        
         # create an empty schedule
         schedule = pd.Series(
             index=pd.date_range(

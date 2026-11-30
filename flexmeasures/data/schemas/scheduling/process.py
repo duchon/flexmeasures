@@ -17,6 +17,7 @@ from flexmeasures.data.schemas.times import (
     TimeIntervalSchema,
 )
 
+from flexmeasures.data.schemas.generic_assets import GenericAssetIdField
 
 from enum import Enum
 
@@ -33,6 +34,12 @@ class OptimizationDirection(Enum):
 
 
 class ProcessSchedulerFlexModelSchema(Schema):
+    # ID of the device's asset, which Scheduler.collect_flex_config sets on a
+    # single-device flex-model; declared here so it validates (as in StorageFlexModelSchema).
+    asset = GenericAssetIdField(
+        required=False,
+        metadata=dict(description="ID of the asset that is requested to be scheduled."),
+    )
     # time that the process last.
     duration = DurationField(required=True)
     # nominal power of the process.
