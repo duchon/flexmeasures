@@ -17,6 +17,7 @@ x-flexmeasures-build: &flexmeasures-build
   dockerfile: Dockerfile
 
 x-flexmeasures-environment: &flexmeasures-environment
+  TZ: Europe/Berlin
   SQLALCHEMY_DATABASE_URI: "postgresql://fm-dev-db-user:fm-dev-db-pass@dev-db:5432/fm-dev-db"
   FLEXMEASURES_REDIS_URL: queue-db
   FLEXMEASURES_REDIS_PASSWORD: fm-redis-pass
